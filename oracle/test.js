@@ -8,6 +8,7 @@ const priceModule = require('./prices');
 const prices = priceModule.prices;
 const priceTesting = priceModule._testing;
 const utils = require('./utils').utils;
+const kavaListings = require('../listings/kava.json');
 
 const fee = { amount: [], gas: '150000' };
 
@@ -230,6 +231,23 @@ async function testOverlappingPriceCyclesAreSkipped() {
   assert.strictEqual(oracle.isPostingPrices, false);
 }
 
+function testKavaListings() {
+  assert.deepStrictEqual(kavaListings, [
+    {
+      address: '0x123A88ca953829E79f13CCd2e551b6b080c90965',
+      name: 'K Vibe',
+    },
+    {
+      address: '0x0c3B74Fbc76b477813ca3747f193eD3384d640e2',
+      name: 'Blush',
+    },
+    {
+      address: '0x061BeA4a986906E4FD7450158D0FbF7c0d3e7128',
+      name: 'Princess',
+    },
+  ]);
+}
+
 async function main() {
   await testFixedAndDisabledMarkets();
   await testAkashCoinGeckoSupport();
@@ -238,6 +256,7 @@ async function main() {
   await testCoinGeckoRateLimitResetRetry();
   await testCoinGeckoPrimaryDoesNotRetryAsBackup();
   await testOverlappingPriceCyclesAreSkipped();
+  testKavaListings();
   console.log('oracle tests passed');
 }
 
